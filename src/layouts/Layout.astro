@@ -56,26 +56,11 @@ const canonicalUrl =
     <link rel="stylesheet" href={`${import.meta.env.BASE_URL}style.css`} />
 
     <!-- Highslide -->
-    <script
-      type="text/javascript"
-      src={`${import.meta.env.BASE_URL}highslide/highslide.js`}
-      is:inline
-    ></script>
     <link
       rel="stylesheet"
       type="text/css"
       href={`${import.meta.env.BASE_URL}highslide/highslide.css`}
     />
-
-    <script define:vars={{ baseUrl: import.meta.env.BASE_URL }}>
-      if (typeof hs !== "undefined") {
-        hs.graphicsDir = `${baseUrl}highslide/graphics/`;
-        hs.wrapperClassName = "wide-border";
-      }
-    </script>
-
-    <!-- JavaScript -->
-    <script src={`${import.meta.env.BASE_URL}js/main.js`} is:inline></script>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -144,5 +129,20 @@ const canonicalUrl =
       </div>
     </footer>
     <!-- /.footer -->
+
+    <!-- JavaScript -->
+    <script src={`${import.meta.env.BASE_URL}js/main.js`} is:inline></script>
+    <!-- Highslide -->
+    <script
+      type="text/javascript"
+      src={`${import.meta.env.BASE_URL}highslide/highslide.js`}
+      is:inline
+    ></script>
+    <script define:vars={{ baseUrl: import.meta.env.BASE_URL }}>
+      if (typeof hs !== "undefined") {
+        hs.graphicsDir = `${baseUrl}highslide/graphics/`;
+        hs.wrapperClassName = "wide-border";
+      }
+    </script>
   </body>
 </html>
