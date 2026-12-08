@@ -1,0 +1,113 @@
+---
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => {
+  const cleanPath = path.replace(/^\/+/, "");
+  return `${base}${cleanPath}`;
+};
+const bgUrl = `url("${withBase("images/background.gif")}")`;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 Not Found - kikuko.info</title>
+    <style define:vars={{ bgUrl }}>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        font-family: sans-serif;
+        background-color: #f5f7fa;
+        background-image: var(--bgUrl);
+      }
+
+      .error-404-card {
+        max-width: 520px;
+        width: 100%;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        border-radius: 8px;
+      }
+
+      .error-404-logo {
+        width: 247px;
+        height: 90px;
+        max-width: 100%;
+        object-fit: cover;
+        mix-blend-mode: multiply;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .error-404-code {
+        font-size: 3rem;
+        font-weight: bold;
+        line-height: 1.1;
+        margin: 0 0 0.5rem;
+      }
+
+      .error-404-path-wrap {
+        word-break: break-all;
+        margin: 1rem 0 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="error-404-card">
+      <img
+        src={withBase("images/header_logoonly.png")}
+        alt="kikuko.info"
+        class="error-404-logo"
+      />
+      <p class="error-404-code">404</p>
+      <p class="error-404-message">お探しのページは見つかりませんでした。</p>
+      <p class="error-404-path-wrap">
+        Path: <code id="not-found-path"></code>
+      </p>
+      <button
+        type="button"
+        id="back-page-btn"
+        class="error-404-back"
+        data-fallback-href={base}
+      >
+        前のページへ戻る
+      </button>
+    </div>
+
+    <script is:inline>
+      const pathEl = document.getElementById("not-found-path");
+      if (pathEl) {
+        pathEl.textContent = window.location.pathname;
+      }
+
+      const backBtn = document.getElementById("back-page-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          const hasSameOriginReferrer =
+            document.referrer &&
+            new URL(document.referrer).origin === window.location.origin;
+
+          if (window.history.length > 1 && hasSameOriginReferrer) {
+            window.history.back();
+          } else {
+            window.location.href = backBtn.dataset.fallbackHref || "/";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
