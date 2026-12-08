@@ -31,8 +31,8 @@ const bgUrl = `url("${withBase("images/background.gif")}")`;
         justify-content: center;
         padding: 2rem 1rem;
         font-family: sans-serif;
-        background-color: #f5f7fa;
-        background-image: var(--bgUrl);
+        background-color: #fffdf5;
+        /* background-image: var(--bgUrl); */
       }
 
       .error-404-card {
@@ -64,6 +64,12 @@ const bgUrl = `url("${withBase("images/background.gif")}")`;
         word-break: break-all;
         margin: 1rem 0 1.5rem;
       }
+
+      .error-404-back {
+        display: inline-block;
+        text-decoration: none;
+        color: inherit;
+      }
     </style>
   </head>
   <body>
@@ -78,35 +84,15 @@ const bgUrl = `url("${withBase("images/background.gif")}")`;
       <p class="error-404-path-wrap">
         Path: <code id="not-found-path"></code>
       </p>
-      <button
-        type="button"
-        id="back-page-btn"
-        class="error-404-back"
-        data-fallback-href={base}
-      >
-        前のページへ戻る
-      </button>
+      <a href={base} class="error-404-back">
+        トップページへ戻る
+      </a>
     </div>
 
     <script is:inline>
       const pathEl = document.getElementById("not-found-path");
       if (pathEl) {
         pathEl.textContent = window.location.pathname;
-      }
-
-      const backBtn = document.getElementById("back-page-btn");
-      if (backBtn) {
-        backBtn.addEventListener("click", () => {
-          const hasSameOriginReferrer =
-            document.referrer &&
-            new URL(document.referrer).origin === window.location.origin;
-
-          if (window.history.length > 1 && hasSameOriginReferrer) {
-            window.history.back();
-          } else {
-            window.location.href = backBtn.dataset.fallbackHref || "/";
-          }
-        });
       }
     </script>
   </body>
