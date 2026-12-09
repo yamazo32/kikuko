@@ -45,7 +45,7 @@ const formatDate = (date: Date) => {
   </div>
 
   <p class="entry-tag">
-    Tags :{" "}
+    テーマ :{" "}
     {post.data.tags?.map((t: any, i: number) => {
       const rawSlug = typeof t === "string" ? t : t.slug || t.name;
       let tSlug = rawSlug;
