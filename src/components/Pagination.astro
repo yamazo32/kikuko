@@ -3,18 +3,18 @@ const { page, baseUrl } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
 const withBase = (path: string) => {
-  if (!path) return "";
-  if (base !== "/" && path.startsWith(base)) {
+  if (!path) return '';
+  if (base !== '/' && path.startsWith(base)) {
     return path;
   }
-  return `${base}${path.replace(/^\/+/, "")}`;
+  return `${base}${path.replace(/^\/+/, '')}`;
 };
 
 const currentPage = page.currentPage;
 const lastPage = page.lastPage;
 
 const getPageUrl = (pageNum: number) => {
-  const path = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
+  const path = baseUrl.endsWith('/') ? baseUrl : baseUrl + '/';
   if (pageNum === 1) {
     return withBase(path);
   }
@@ -61,20 +61,20 @@ const generatePageList = (current: number, last: number) => {
   }
 
   const sortedNums = Array.from(pageSet).sort((a, b) => a - b);
-  const items: { num: number | null; type: "page" | "extend" }[] = [];
+  const items: { num: number | null; type: 'page' | 'extend' }[] = [];
 
   for (let i = 0; i < sortedNums.length; i++) {
     const n = sortedNums[i];
 
-    items.push({ num: n, type: "page" });
+    items.push({ num: n, type: 'page' });
 
     if (i < sortedNums.length - 1) {
       const nextN = sortedNums[i + 1];
 
       if (nextN - n === 2) {
-        items.push({ num: n + 1, type: "page" });
+        items.push({ num: n + 1, type: 'page' });
       } else if (nextN - n > 2) {
-        items.push({ num: null, type: "extend" });
+        items.push({ num: null, type: 'extend' });
       }
     }
   }
@@ -99,7 +99,7 @@ const pageItems = generatePageList(currentPage, lastPage);
     )}
 
     {pageItems.map(({ num, type }) => {
-      if (type === "extend" || num === null) {
+      if (type === 'extend' || num === null) {
         return <span class="extend">...</span>;
       }
 
@@ -111,26 +111,17 @@ const pageItems = generatePageList(currentPage, lastPage);
         );
       }
 
-      const sizeClass = num < currentPage ? "smaller" : "larger";
+      const sizeClass = num < currentPage ? 'smaller' : 'larger';
 
       return (
-        <a
-          class={`page ${sizeClass}`}
-          title={`Page ${num}`}
-          href={getPageUrl(num)}
-        >
+        <a class={`page ${sizeClass}`} title={`Page ${num}`} href={getPageUrl(num)}>
           {num}
         </a>
       );
     })}
 
     {page.url.next && (
-      <a
-        class="nextpostslink"
-        rel="next"
-        aria-label="次のページ"
-        href={withBase(page.url.next)}
-      >
+      <a class="nextpostslink" rel="next" aria-label="次のページ" href={withBase(page.url.next)}>
         »
       </a>
     )}

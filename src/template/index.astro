@@ -1,30 +1,27 @@
 ---
-import { getCollection, render } from "astro:content";
-import Layout from "../../../layouts/Layout.astro";
-import PostItem from "../../../components/PostItem.astro";
-import Pagination from "../../../components/Pagination.astro";
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import PostItem from '../../../components/PostItem.astro';
+import Pagination from '../../../components/Pagination.astro';
 
 export async function getStaticPaths() {
   const getTimestamp = (dateVal: any) => {
     if (!dateVal) return 0;
-    const normalized =
-      typeof dateVal === "string" ? dateVal.replace(/-/g, "/") : dateVal;
+    const normalized = typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : dateVal;
     const time = new Date(normalized).valueOf();
     return Number.isNaN(time) ? 0 : time;
   };
 
-  const posts = (await getCollection("blog")).filter(
-    (p) => p.data.status === "publish",
-  );
+  const posts = (await getCollection('blog')).filter((p) => p.data.status === 'publish');
   const subCategoryMap = new Map<string, any[]>();
 
   posts.forEach((p) => {
     p.data.categories?.forEach((cat: any) => {
       if (
         cat.slug &&
-        cat.slug !== "sogetsu" &&
-        cat.slug !== "tenjikai" &&
-        !cat.slug.startsWith("tag/")
+        cat.slug !== 'sogetsu' &&
+        cat.slug !== 'tenjikai' &&
+        !cat.slug.startsWith('tag/')
       ) {
         if (!subCategoryMap.has(cat.slug)) {
           subCategoryMap.set(cat.slug, []);
@@ -39,8 +36,7 @@ export async function getStaticPaths() {
       (a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date),
     );
     const categoryName =
-      sortedPosts[0]?.data.categories?.find((c: any) => c.slug === subSlug)
-        ?.name || subSlug;
+      sortedPosts[0]?.data.categories?.find((c: any) => c.slug === subSlug)?.name || subSlug;
 
     return {
       params: { sub: subSlug },

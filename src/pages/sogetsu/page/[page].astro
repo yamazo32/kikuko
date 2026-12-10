@@ -1,21 +1,17 @@
 ---
-import { getCollection, render } from "astro:content";
-import Layout from "../../../layouts/Layout.astro";
-import PostItem from "../../../components/PostItem.astro";
-import Pagination from "../../../components/Pagination.astro";
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import PostItem from '../../../components/PostItem.astro';
+import Pagination from '../../../components/Pagination.astro';
 
 export async function getStaticPaths({ paginate }) {
   // status: "publish" かつ sogetsu カテゴリのものに絞り込む
-  const posts = (await getCollection("blog"))
+  const posts = (await getCollection('blog'))
     .filter(
       (p) =>
-        p.data.status === "publish" &&
-        p.data.categories?.some((c: any) => c.slug === "sogetsu"),
+        p.data.status === 'publish' && p.data.categories?.some((c: any) => c.slug === 'sogetsu'),
     )
-    .sort(
-      (a, b) =>
-        new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf(),
-    );
+    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
 
   return paginate(posts, { pageSize: 10 });
 }
@@ -31,9 +27,7 @@ const postsWithContent = await Promise.all(
 );
 ---
 
-<Layout
-  title={`草月 (Page ${page.currentPage}) | 喜久子教室 草月/京都きもの専門学院`}
->
+<Layout title={`草月 (Page ${page.currentPage}) | 喜久子教室 草月/京都きもの専門学院`}>
   <p class="page-title">
     Category Archives: <span>草月</span>
   </p>
