@@ -1,10 +1,10 @@
 ---
-title: "伝統文化こども教室　卒業作品"
-date: "2010-02-14 19:30:06"
-slug: "childclass_20100215"
-categories: [{"name":"合作・展示会・その他","slug":"tenjikai"}]
-tags: [{"name":"子ども教室","slug":"childclass"}]
-status: "publish"
+title: '伝統文化こども教室　卒業作品'
+date: '2010-02-14 19:30:06'
+slug: 'childclass_20100215'
+categories: [{ 'name': '合作・展示会・その他', 'slug': 'tenjikai' }]
+tags: [{ 'name': '子ども教室', 'slug': 'childclass' }]
+status: 'publish'
 ---
 
 <ul id="childclass">

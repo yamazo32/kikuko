@@ -1,10 +1,10 @@
 ---
-title: "伝統文化いけ花こども教室"
-date: "2010-02-15 07:23:07"
-slug: "childclass_20100214"
-categories: [{"name":"合作・展示会・その他","slug":"tenjikai"}]
-tags: [{"name":"子ども教室","slug":"childclass"}]
-status: "publish"
+title: '伝統文化いけ花こども教室'
+date: '2010-02-15 07:23:07'
+slug: 'childclass_20100214'
+categories: [{ 'name': '合作・展示会・その他', 'slug': 'tenjikai' }]
+tags: [{ 'name': '子ども教室', 'slug': 'childclass' }]
+status: 'publish'
 ---
 
 日本の伝統文化であるいけ花について、地域の小中学生を対象に、「花に親しみ」「いけ花を体験」「修得」することを目的に、平成21年6月に開講した「伝統文化いけ花教室」は、2月13・14日南三陸ショッピングセンターサン･リア（いこいの広場）にて作品の発表会を行い無事閉講しました。
