@@ -4,6 +4,8 @@ dist/
 
 # External libraries
 public/highslide/
+public/images/
+public/wp-content/
 public/vendor/
 
 # Generated files
