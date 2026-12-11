@@ -34,10 +34,13 @@ function stripMarkdown(text: string): string {
     .trim();
 }
 
+const MAX_ITEMS = 50;
+
 export async function GET(context: APIContext) {
   const posts = (await getCollection('blog'))
     .filter((post) => post.data.status === 'publish')
-    .sort((a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date));
+    .sort((a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date))
+    .slice(0, MAX_ITEMS);
 
   const siteUrl = context.site ?? new URL('https://kikuko.info');
   const origin = siteUrl.toString().replace(/\/+$/, '');
