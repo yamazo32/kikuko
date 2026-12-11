@@ -33,12 +33,9 @@ module.exports = {
 // ・改行コード：LF
 //
 // {
-//   "editor.insertSpaces": true,
-//   "editor.tabSize": 2,
 //   "editor.detectIndentation": false,
 //   "editor.formatOnSave": true,
 //   "editor.defaultFormatter": "esbenp.prettier-vscode",
-//   "files.eol": "\n"
 // }
 //
 // ----------------------------------------
