@@ -27,6 +27,10 @@ const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).href;
 const ogImagePath = ogImage.startsWith('http') ? ogImage : `${base}${ogImage.replace(/^\/+/, '')}`;
 
 const ogImageUrl = new URL(ogImagePath, siteUrl).href;
+
+// RSS
+const rssUrl = new URL(`${base}rss.xml`, siteUrl).href;
+const feedlyUrl = 'https://feedly.com/i/subscription/feed%2F' + encodeURIComponent(rssUrl);
 ---
 
 <!doctype html>
@@ -118,13 +122,13 @@ const ogImageUrl = new URL(ogImagePath, siteUrl).href;
             <a href={base}>生花作品集</a>
           </li>
           <li>
-            <a href={`${base}rss.xml`} title="RSSで更新情報をフォロー">
+            <a href={rssUrl} title="RSSで更新情報をフォロー">
               RSS
             </a>
           </li>
           <li class="sns-block-feedly">
             <a
-              href="https://feedly.com/i/subscription/feed/https://kikuko.info/rss.xml"
+              href={feedlyUrl}
               target="_blank"
               rel="noopener noreferrer"
               title="feedlyで更新情報を購読"
