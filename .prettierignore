@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+
+# External libraries
+public/highslide/
+public/vendor/
+
+# Generated files
+package-lock.json

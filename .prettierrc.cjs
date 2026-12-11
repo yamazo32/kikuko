@@ -1,6 +1,6 @@
 module.exports = {
   // Astro用プラグイン
-  plugins: ["prettier-plugin-astro"],
+  plugins: ['prettier-plugin-astro'],
 
   // JavaScriptの文字列はシングルクォーテーション
   singleQuote: true,
@@ -14,10 +14,13 @@ module.exports = {
   useTabs: false,
 
   // 改行コードはLF
-  endOfLine: "lf",
+  endOfLine: 'lf',
 
   // 1行あたりの最大文字数
   printWidth: 100,
+
+  // Markdownの折り返しは自動変更しない
+  proseWrap: 'preserve',
 };
 
 // ----------------------------------------

@@ -36,7 +36,8 @@ extract-private.js
 add-status.js
 convert.js
 AGENTS.md
-.vscode/
+.vscode/*
+!.vscode/settings.json
 
 # Backup and local database exports
 src/backup/
@@ -46,3 +47,4 @@ ymz_terms_*.json
 public/js/mainOLD.js
 imageList*
 git-command
+trash
