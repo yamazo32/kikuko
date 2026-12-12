@@ -707,25 +707,25 @@ input[type='reset']:active {
  * Header
  * -----------------------------------------------------------------------------
  */
-/* global-navi */
-/* line 4, sass/_header.scss */
-.global-navi ul {
-  margin: 0;
-  padding: 0 20px;
-  list-style: none;
-}
+/* global-nav */
 
-/* line 10, sass/_header.scss */
-.global-navi li {
-  display: inline-block;
-}
+.global-nav {
+  display: flex;
+  justify-content: space-between;
 
-/* line 14, sass/_header.scss */
-.global-navi li a {
-  display: block;
-  padding: 0 10px;
-  font-size: 12px;
-  font-size: 0.75rem;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 20px;
+  }
+  li {
+    display: inline-block;
+    a {
+      display: block;
+      padding: 0 10px;
+      font-size: 0.75rem;
+    }
+  }
 }
 
 /* logoの装飾 */
