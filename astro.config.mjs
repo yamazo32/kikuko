@@ -19,5 +19,9 @@ export default defineConfig({
     }),
   },
 
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/page\/\d+\/?$/.test(new URL(page).pathname),
+    }),
+  ],
 });
