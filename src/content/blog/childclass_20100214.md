@@ -12,8 +12,6 @@ status: 'publish'
 受講生徒は盛・猪川・赤碕・末崎・北・綾里小学校の1～5年生。
 開講期間中に11日の講習を受け、鋏・剣山の使い方をはじめ水切りなどの基本を学び、講習日ごとに与えられたテーマにて実際の生花を体験しました。
 
-発表会の作品は、当サイト上部または右サイドにある「<a href="https://kikuko.info/blog/childclass">伝統文化こども教室</a>」に掲載しております。
-
 <img src="/wp-content/uploads/2010/02/CIMG0725.jpg" alt="" width="448" height="336" />
 
 <img src="/wp-content/uploads/2010/02/CIMG0713.jpg" alt="" width="448" height="336" />

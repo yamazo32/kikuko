@@ -32,6 +32,5 @@ status: 'publish'
 <li><a href="/wp-content/uploads/2010/02/CIMG0066.jpg" class="highslide" onclick="return hs.expand(this)"><img src="/wp-content/uploads/2010/02/CIMG0066.jpg" alt="" width="336" height="448" /></a><br />【佐々木 梓】</li>
 <li><a href="/wp-content/uploads/2010/02/CIMG0067.jpg" class="highslide" onclick="return hs.expand(this)"><img src="/wp-content/uploads/2010/02/CIMG0067.jpg" alt="" width="336" height="448" /></a><br />【千葉 紅名】</li>
 <li><a href="/wp-content/uploads/2010/02/CIMG0068.jpg" class="highslide" onclick="return hs.expand(this)"><img src="/wp-content/uploads/2010/02/CIMG0068.jpg" alt="" width="336" height="448" /></a><br />【木下 果保】</li>
-
 <li><a href="/wp-content/uploads/2010/02/CIMG0069.jpg" class="highslide" onclick="return hs.expand(this)"><img src="/wp-content/uploads/2010/02/CIMG0069.jpg" alt="" width="336" height="448" /></a><br />【古川 栞奈】</li>
 </ul>
