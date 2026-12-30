@@ -23,7 +23,7 @@ const siteUrl = Astro.site ?? Astro.url.origin;
 // canonical URL
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).href;
 
-// OGP画像のURL（BASE_URLにも対応）
+// OGP画像のURL
 const ogImagePath = ogImage.startsWith('http') ? ogImage : `${base}${ogImage.replace(/^\/+/, '')}`;
 
 const ogImageUrl = new URL(ogImagePath, siteUrl).href;
