@@ -5,13 +5,6 @@ import PostItem from '../../components/PostItem.astro';
 import Pagination from '../../components/Pagination.astro';
 import { getTimestamp } from '../../utils/date';
 
-// const getTimestamp = (dateVal: any) => {
-//   if (!dateVal) return 0;
-//   const normalized = typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : dateVal;
-//   const time = new Date(normalized).valueOf();
-//   return Number.isNaN(time) ? 0 : time;
-// };
-
 const posts = (await getCollection('blog'))
   .filter(
     (p) => p.data.status === 'publish' && p.data.categories?.some((c: any) => c.slug === 'sogetsu'),

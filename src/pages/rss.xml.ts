@@ -15,14 +15,6 @@ function toAbsoluteUrl(pathOrUrl: string, origin: string, basePath: string): str
   return new URL(withBasePath, `${origin}/`).toString();
 }
 
-// function getTimestamp(dateVal: unknown): number {
-//   if (!dateVal) return 0;
-//   const normalized =
-//     typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : (dateVal as Date | number);
-//   const time = new Date(normalized).valueOf();
-//   return Number.isNaN(time) ? 0 : time;
-// }
-
 function stripMarkdown(text: string): string {
   return text
     .replace(/```[\s\S]*?```/g, ' ')

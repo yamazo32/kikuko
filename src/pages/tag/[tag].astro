@@ -35,13 +35,6 @@ export async function getStaticPaths() {
   const paths: any[] = [];
 
   tagMap.forEach(({ name, posts: tagPosts }, decodedSlug) => {
-    // const getTimestamp = (dateVal: any) => {
-    //   if (!dateVal) return 0;
-    //   const normalized = typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : dateVal;
-    //   const time = new Date(normalized).valueOf();
-    //   return Number.isNaN(time) ? 0 : time;
-    // };
-
     const sortedPosts = tagPosts.sort(
       (a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date),
     );
