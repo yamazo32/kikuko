@@ -4,20 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 import PostItem from '../../components/PostItem.astro';
 import Pagination from '../../components/Pagination.astro';
 import GiscusComments from '../../components/GiscusComments.astro';
-import { withBase } from '../../utils/url';
+import { withBase, getCategoryUrl } from '../../utils/url';
 import { formatDate, getTimestamp } from '../../utils/date';
 
 export async function getStaticPaths() {
-  // const getTimestamp = (dateVal: any) => {
-  //   if (!dateVal) return 0;
-
-  //   const normalized = typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : dateVal;
-
-  //   const time = new Date(normalized).valueOf();
-
-  //   return Number.isNaN(time) ? 0 : time;
-  // };
-
   const posts = (await getCollection('blog')).filter((p) => p.data.status === 'publish');
 
   // 記事ページのパス
@@ -40,7 +30,6 @@ export async function getStaticPaths() {
         if (!subCategoryMap.has(cat.slug)) {
           subCategoryMap.set(cat.slug, []);
         }
-
         subCategoryMap.get(cat.slug)!.push(p);
       }
     });
@@ -69,41 +58,32 @@ export async function getStaticPaths() {
 }
 
 const { kind, post, posts, categoryName } = Astro.props;
-
-let Content: any;
-
-if (kind === 'article') {
-  const rendered = await render(post);
-  Content = rendered.Content;
-}
-
 const pageSize = 10;
-
-const currentPosts = kind === 'category' ? posts.slice(0, pageSize) : [];
-
-const postsWithContent =
-  kind === 'category'
-    ? await Promise.all(
-        currentPosts.map(async (p: any) => {
-          const rendered = await render(p);
-          return { post: p, Content: rendered.Content };
-        }),
-      )
-    : [];
-
 const slug = Astro.params.slug;
 
-const page =
-  kind === 'category'
-    ? {
-        currentPage: 1,
-        lastPage: Math.ceil(posts.length / pageSize),
-        url: {
-          prev: null,
-          next: posts.length > pageSize ? withBase(`/sogetsu/${slug}/page/2/`) : null,
-        },
-      }
-    : null;
+let Content: any;
+let postsWithContent: any[] = [];
+let page: any = null;
+
+if (kind === 'article') {
+  ({ Content } = await render(post));
+} else {
+  const currentPosts = posts.slice(0, pageSize);
+  postsWithContent = await Promise.all(
+    currentPosts.map(async (p: any) => {
+      const rendered = await render(p);
+      return { post: p, Content: rendered.Content };
+    }),
+  );
+  page = {
+    currentPage: 1,
+    lastPage: Math.ceil(posts.length / pageSize),
+    url: {
+      prev: null,
+      next: posts.length > pageSize ? withBase(`/sogetsu/${slug}/page/2/`) : null,
+    },
+  };
+}
 ---
 
 {kind === 'article' ? (
@@ -118,19 +98,12 @@ const page =
 
         <p class="entry-cate">
           Category :{' '}
-          {post.data.categories?.map((cat: any, i: number) => {
-            const catUrl =
-              cat.slug === 'sogetsu' || cat.slug === 'tenjikai'
-                ? withBase(`/${cat.slug}/`)
-                : withBase(`/sogetsu/${cat.slug}/`);
-
-            return (
-              <>
-                <a href={catUrl}>{cat.name}</a>
-                {i < post.data.categories.length - 1 ? ', ' : ''}
-              </>
-            );
-          })}
+          {post.data.categories?.map((cat: any, i: number) => (
+            <>
+              <a href={getCategoryUrl(cat.slug)}>{cat.name}</a>
+              {i < post.data.categories.length - 1 ? ', ' : ''}
+            </>
+          ))}
         </p>
       </div>
 
