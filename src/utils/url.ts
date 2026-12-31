@@ -1,13 +1,19 @@
-// 使用例
-// import { withBase } from '../utils/url';
-//
-// <img src={withBase('/images/logo.png')} alt="Logo" />
-
+// src/utils/url.ts
 export function withBase(path: string): string {
   if (/^(https?:)?\/\//i.test(path)) {
     return path;
   }
 
-  const base = import.meta.env.BASE_URL;
+  const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+
   return `${base}${path.replace(/^\/+/, '')}`;
+}
+
+export function getCategoryUrl(slug: string): string {
+  if (slug === 'sogetsu' || slug === 'tenjikai') {
+    return withBase(`/${slug}/`);
+  }
+  return withBase(`/sogetsu/${slug}/`);
 }
