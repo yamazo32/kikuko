@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PostItem from '../../components/PostItem.astro';
 import Pagination from '../../components/Pagination.astro';
+import GiscusComments from '../../components/GiscusComments.astro';
 import { withBase } from '../../utils/url';
 import { formatDate } from '../../utils/date';
 
@@ -152,25 +153,7 @@ const page =
         })}
       </p>
 
-      <div class="giscus-area">
-        <script
-          src="https://giscus.app/client.js"
-          data-repo="yamazo32/kikuko"
-          data-repo-id="R_kgDOVxDQBA"
-          data-category="General"
-          data-category-id="DIC_kwDOVxDQBM4DM7Sm"
-          data-mapping="pathname"
-          data-strict="0"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="top"
-          data-theme="light"
-          data-lang="ja"
-          data-loading="lazy"
-          crossorigin="anonymous"
-          async
-        ></script>
-      </div>
+      <GiscusComments />
     </article>
   </Layout>
 ) : (
