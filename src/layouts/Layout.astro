@@ -1,5 +1,6 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
+import { withBase } from '../utils/url';
 
 interface Props {
   title?: string;
@@ -15,8 +16,6 @@ const {
   ogImage = '/images/ogp-default.png',
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL;
-
 // サイトのURL
 const siteUrl = Astro.site ?? Astro.url.origin;
 
@@ -24,12 +23,10 @@ const siteUrl = Astro.site ?? Astro.url.origin;
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, siteUrl).href;
 
 // OGP画像のURL
-const ogImagePath = ogImage.startsWith('http') ? ogImage : `${base}${ogImage.replace(/^\/+/, '')}`;
-
-const ogImageUrl = new URL(ogImagePath, siteUrl).href;
+const ogImageUrl = new URL(withBase(ogImage), siteUrl).href;
 
 // RSS
-const rssUrl = new URL(`${base}rss.xml`, siteUrl).href;
+const rssUrl = new URL(withBase('/rss.xml'), siteUrl).href;
 const feedlyUrl = 'https://feedly.com/i/subscription/feed%2F' + encodeURIComponent(rssUrl);
 ---
 
@@ -62,22 +59,18 @@ const feedlyUrl = 'https://feedly.com/i/subscription/feed%2F' + encodeURICompone
       rel="alternate"
       type="application/rss+xml"
       title="喜久子教室 草月/京都きもの専門学院 RSS"
-      href={`${base}rss.xml`}
+      href={rssUrl}
     />
 
     <meta name="keywords" content="草月,生花" />
-    <link rel="shortcut icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
-    <link rel="apple-touch-icon-precomposed" href={`${import.meta.env.BASE_URL}favicon-152.png`} />
+    <link rel="shortcut icon" href={withBase('/favicon.ico')} />
+    <link rel="apple-touch-icon-precomposed" href={withBase('/favicon-152.png')} />
 
     <!-- CSS -->
-    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}style.css`} />
+    <link rel="stylesheet" href={withBase('/style.css')} />
 
     <!-- Highslide -->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href={`${import.meta.env.BASE_URL}highslide/highslide.css`}
-    />
+    <link rel="stylesheet" type="text/css" href={withBase('/highslide/highslide.css')} />
 
     <!-- OGP -->
     <meta property="og:type" content="website" />
@@ -113,13 +106,13 @@ const feedlyUrl = 'https://feedly.com/i/subscription/feed%2F' + encodeURICompone
       <div class="global-nav">
         <ul class="nav-menu">
           <li>
-            <a href={base}>Home</a>
+            <a href={withBase('/')}>Home</a>
           </li>
           <li>
-            <a href={base}>生花教室</a>
+            <a href={withBase('/')}>生花教室</a>
           </li>
           <li>
-            <a href={base}>生花作品集</a>
+            <a href={withBase('/')}>生花作品集</a>
           </li>
         </ul>
         <ul class="nav-sns">
@@ -144,7 +137,7 @@ const feedlyUrl = 'https://feedly.com/i/subscription/feed%2F' + encodeURICompone
 
       <div class="header-logo">
         <h1>
-          <a href={base} title="喜久子教室 草月/京都きもの専門学院">
+          <a href={withBase('/')} title="喜久子教室 草月/京都きもの専門学院">
             喜久子教室 草月/京都きもの専門学院
           </a>
         </h1>
@@ -180,16 +173,16 @@ const feedlyUrl = 'https://feedly.com/i/subscription/feed%2F' + encodeURICompone
     <!-- /.footer -->
 
     <!-- JavaScript -->
-    <script src={`${import.meta.env.BASE_URL}js/main.js`} is:inline></script>
+    <script src={withBase('/js/main.js')} is:inline></script>
     <!-- Highslide -->
+    <script src={withBase('/highslide/highslide.js')} is:inline></script>
     <script
-      type="text/javascript"
-      src={`${import.meta.env.BASE_URL}highslide/highslide.js`}
-      is:inline
-    ></script>
-    <script define:vars={{ baseUrl: import.meta.env.BASE_URL }}>
+      define:vars={{
+        graphicsUrl: withBase('/highslide/graphics/'),
+      }}
+    >
       if (typeof hs !== 'undefined') {
-        hs.graphicsDir = `${baseUrl}highslide/graphics/`;
+        hs.graphicsDir = graphicsUrl;
         hs.wrapperClassName = 'wide-border';
       }
     </script>

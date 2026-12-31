@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { withBase } from '../utils/url';
 
-const base = import.meta.env.BASE_URL;
 const posts = await getCollection('blog');
 
 // 1. タグの収集とカウント
@@ -45,10 +45,14 @@ posts.forEach((post) => {
 
     if (cat.slug !== 'sogetsu' && cat.slug !== 'tenjikai') {
       const existing = sogetsuSubCategories.get(cat.slug);
+
       if (existing) {
         existing.count += 1;
       } else {
-        sogetsuSubCategories.set(cat.slug, { name: cat.name, count: 1 });
+        sogetsuSubCategories.set(cat.slug, {
+          name: cat.name,
+          count: 1,
+        });
       }
     }
   });
@@ -87,6 +91,7 @@ const sortedSogetsuSubCategories = Array.from(sogetsuSubCategories.entries()).so
   if (indexA !== -1 && indexB !== -1) {
     return indexA - indexB;
   }
+
   // 片方だけリストに含まれている場合は、含まれている方を前にする
   if (indexA !== -1) return -1;
   if (indexB !== -1) return 1;
@@ -107,7 +112,6 @@ const sortedSogetsuSubCategories = Array.from(sogetsuSubCategories.entries()).so
     <script>
         (adsbygoogle = window.adsbygoogle || []).push({});
     </script>
-
   </div>
 </aside> -->
 <!-- .googlead -->
@@ -118,6 +122,7 @@ const sortedSogetsuSubCategories = Array.from(sogetsuSubCategories.entries()).so
   <div class="tagcloud">
     {sortedTags.map(([tagSlug, { name: tagName, count }], index) => {
       let fontSize = 8;
+
       // カウントが最大値を超えても22ptで頭打ちにする
       const effectiveCount = Math.min(count, maxTagCount);
 
@@ -131,7 +136,7 @@ const sortedSogetsuSubCategories = Array.from(sogetsuSubCategories.entries()).so
 
       return (
         <a
-          href={`${base}tag/${tagSlug}/`}
+          href={withBase(`tag/${tagSlug}/`)}
           class={`tag-cloud-link tag-link-position-${index + 1}`}
           style={`font-size: ${fontSize.toFixed(2)}pt;`}
           aria-label={`${tagName} (${count}個の項目)`}
@@ -149,14 +154,15 @@ const sortedSogetsuSubCategories = Array.from(sogetsuSubCategories.entries()).so
   <h1>カテゴリー</h1>
   <ul>
     <li class="cat-item">
-      <a href={`${base}sogetsu/`}>
+      <a href={withBase('/sogetsu/')}>
         草月 <span class="count">{sogetsuTotalCount}</span>
       </a>
+
       {sortedSogetsuSubCategories.length > 0 && (
         <ul class="children">
           {sortedSogetsuSubCategories.map(([slug, { name, count }]) => (
             <li class="cat-item">
-              <a href={`${base}sogetsu/${slug}/`}>
+              <a href={withBase(`/sogetsu/${slug}/`)}>
                 {name} <span class="count">{count}</span>
               </a>
             </li>
@@ -164,8 +170,9 @@ const sortedSogetsuSubCategories = Array.from(sogetsuSubCategories.entries()).so
         </ul>
       )}
     </li>
+
     <li class="cat-item">
-      <a href={`${base}tenjikai/`}>
+      <a href={withBase('/tenjikai/')}>
         展覧会 <span class="count">{tenjikaiTotalCount}</span>
       </a>
     </li>
@@ -182,14 +189,17 @@ const sortedSogetsuSubCategories = Array.from(sogetsuSubCategories.entries()).so
         amazon
       </a>
     </li>
+
     <li class="link-item">
       <a href="https://yamatoworks.net">ヤマトワークス</a>
     </li>
+
     <!-- <li class="link-item">
       <a href="https://freelance32.net">
         freelance32.net
       </a>
     </li> -->
+
     <li class="link-item">
       <a href="https://officepress.net/googledocs/function-spread/">officepress.net</a>
     </li>

@@ -1,10 +1,8 @@
 ---
-const base = import.meta.env.BASE_URL;
-const withBase = (path: string) => {
-  const cleanPath = path.replace(/^\/+/, '');
-  return `${base}${cleanPath}`;
-};
-const bgUrl = `url("${withBase('images/background.gif')}")`;
+import { withBase } from '../utils/url';
+
+const siteUrl = Astro.site ?? Astro.url.origin;
+const bgUrl = new URL(withBase('/images/background.gif'), siteUrl).href;
 ---
 
 <!doctype html>
@@ -74,13 +72,13 @@ const bgUrl = `url("${withBase('images/background.gif')}")`;
   </head>
   <body>
     <div class="error-404-card">
-      <img src={withBase('images/header_logoonly.png')} alt="kikuko.info" class="error-404-logo" />
+      <img src={withBase('/images/header_logoonly.png')} alt="kikuko.info" class="error-404-logo" />
       <p class="error-404-code">404</p>
       <p class="error-404-message">お探しのページは見つかりませんでした。</p>
       <p class="error-404-path-wrap">
         Path: <code id="not-found-path"></code>
       </p>
-      <a href={base} class="error-404-back">
+      <a href={withBase('/')} class="error-404-back">
         トップページへ戻る
       </a>
     </div>

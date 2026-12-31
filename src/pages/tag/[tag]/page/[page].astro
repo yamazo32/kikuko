@@ -4,12 +4,12 @@ import Layout from '../../../../layouts/Layout.astro';
 import PostItem from '../../../../components/PostItem.astro';
 import Pagination from '../../../../components/Pagination.astro';
 
-const getTimestamp = (dateVal: any) => {
-  if (!dateVal) return 0;
-  const normalized = typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : dateVal;
-  const time = new Date(normalized).valueOf();
-  return Number.isNaN(time) ? 0 : time;
-};
+// const getTimestamp = (dateVal: any) => {
+//   if (!dateVal) return 0;
+//   const normalized = typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : dateVal;
+//   const time = new Date(normalized).valueOf();
+//   return Number.isNaN(time) ? 0 : time;
+// };
 
 export async function getStaticPaths({ paginate }) {
   // status: "publish" の公開記事のみに絞り込む

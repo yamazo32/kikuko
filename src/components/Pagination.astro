@@ -1,23 +1,19 @@
 ---
-const { page, baseUrl } = Astro.props;
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../utils/url';
 
-const withBase = (path: string) => {
-  if (!path) return '';
-  if (base !== '/' && path.startsWith(base)) {
-    return path;
-  }
-  return `${base}${path.replace(/^\/+/, '')}`;
-};
+const { page, baseUrl } = Astro.props;
 
 const currentPage = page.currentPage;
 const lastPage = page.lastPage;
 
+// ページURLを生成
 const getPageUrl = (pageNum: number) => {
   const path = baseUrl.endsWith('/') ? baseUrl : baseUrl + '/';
+
   if (pageNum === 1) {
     return withBase(path);
   }
+
   return withBase(`${path}page/${pageNum}/`);
 };
 
@@ -30,7 +26,7 @@ const generatePageList = (current: number, last: number) => {
     pageSet.add(1);
   }
 
-  // 2. 現在地周辺（前後2ページ = 計5個の島）
+  // 2. 現在地周辺（前後2ページ = 計5個）
   for (let i = current - 2; i <= current + 2; i++) {
     if (i >= 1 && i <= last) {
       pageSet.add(i);
@@ -39,18 +35,22 @@ const generatePageList = (current: number, last: number) => {
 
   // 3. 手前の10刻み（直近の1つだけ）
   const prevTens: number[] = [];
+
   for (let i = 10; i < current; i += 10) {
     prevTens.push(i);
   }
+
   if (prevTens.length > 0) {
     pageSet.add(prevTens[prevTens.length - 1]);
   }
 
   // 4. 先の10刻み（直近の1つだけ）
   const nextTens: number[] = [];
+
   for (let i = (Math.floor(current / 10) + 1) * 10; i < last; i += 10) {
     nextTens.push(i);
   }
+
   if (nextTens.length > 0) {
     pageSet.add(nextTens[0]);
   }
@@ -61,6 +61,7 @@ const generatePageList = (current: number, last: number) => {
   }
 
   const sortedNums = Array.from(pageSet).sort((a, b) => a - b);
+
   const items: { num: number | null; type: 'page' | 'extend' }[] = [];
 
   for (let i = 0; i < sortedNums.length; i++) {
