@@ -1,19 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PostList from '../../components/PostList.astro';
 import Pagination from '../../components/Pagination.astro';
+import { getTimestamp } from '../../utils/date';
 
 export async function getStaticPaths({ paginate }) {
-  // 日付文字列を安全にタイムスタンプ（数値）に変換するヘルパー関数
-  const getTimestamp = (dateVal: any) => {
-    if (!dateVal) return 0;
-    // WordPress形式（YYYY-MM-DD HH:mm:ss等）のハイフンをスラッシュに置換して安定させる
-    const normalized = typeof dateVal === 'string' ? dateVal.replace(/-/g, '/') : dateVal;
-    const time = new Date(normalized).valueOf();
-    return Number.isNaN(time) ? 0 : time;
-  };
-
   const posts = (await getCollection('blog'))
     // status: "publish" の公開記事のみに絞り込んでから、安全な方法で日付順にソート
     .filter((post) => post.data.status === 'publish')
