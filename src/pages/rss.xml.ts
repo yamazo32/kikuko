@@ -1,10 +1,10 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getCollection } from 'astro:content';
 import { getTimestamp } from '../utils/date';
 import { getPublishedPosts } from '../utils/posts';
 
 const DEFAULT_OGP_PATH = '/images/ogp-default.png';
+const MAX_ITEMS = 50;
 
 function toAbsoluteUrl(pathOrUrl: string, origin: string, basePath: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) {
@@ -28,15 +28,13 @@ function stripMarkdown(text: string): string {
     .trim();
 }
 
-const MAX_ITEMS = 50;
-
 export async function GET(context: APIContext) {
   const posts = (await getPublishedPosts()).slice(0, MAX_ITEMS);
 
   const siteUrl = context.site ?? new URL('https://kikuko.info');
   const origin = siteUrl.toString().replace(/\/+$/, '');
   const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '');
-  const feedUrl = `${origin}${basePath}/rss.xml`;
+  const feedUrl = toAbsoluteUrl('/rss.xml', origin, basePath);
   const thumbnailUrl = toAbsoluteUrl(DEFAULT_OGP_PATH, origin, basePath);
 
   return rss({
@@ -53,21 +51,16 @@ export async function GET(context: APIContext) {
     ].join('\n'),
     items: posts.map((post) => {
       const slug = post.data.slug ?? post.id;
-      const rawPath = `/sogetsu/${slug}/`;
-      const normalizedPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
-      const fullPath =
-        basePath && !normalizedPath.startsWith(`${basePath}/`)
-          ? `${basePath}${normalizedPath}`
-          : normalizedPath;
-
+      const articleUrl = toAbsoluteUrl(`/sogetsu/${slug}/`, origin, basePath);
       const plainText = stripMarkdown(post.body ?? '');
       const description = plainText.slice(0, 140);
+      const timestamp = getTimestamp(post.data.date);
 
       return {
         title: post.data.title,
-        pubDate: new Date(post.data.date),
+        pubDate: new Date(timestamp || post.data.date),
         description,
-        link: fullPath,
+        link: articleUrl,
         customData: `<media:thumbnail url="${thumbnailUrl}" />`,
       };
     }),
