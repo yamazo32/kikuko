@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import PostItem from '../../components/PostItem.astro';
+import PostList from '../../components/PostList.astro';
 import Pagination from '../../components/Pagination.astro';
 
 export async function getStaticPaths({ paginate }) {
@@ -14,8 +14,8 @@ export async function getStaticPaths({ paginate }) {
     return Number.isNaN(time) ? 0 : time;
   };
 
-  // status: "publish" の公開記事のみに絞り込んでから、安全な方法で日付順にソート
   const posts = (await getCollection('blog'))
+    // status: "publish" の公開記事のみに絞り込んでから、安全な方法で日付順にソート
     .filter((post) => post.data.status === 'publish')
     .sort((a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date));
 
@@ -24,19 +24,10 @@ export async function getStaticPaths({ paginate }) {
 
 const { page } = Astro.props;
 const posts = page.data;
-
-const postsWithContent = await Promise.all(
-  posts.map(async (p: any) => {
-    const { Content } = await render(p);
-    return { post: p, Content };
-  }),
-);
 ---
 
 <Layout title={`Page ${page.currentPage} | 喜久子教室 草月/京都きもの専門学院`}>
-  {postsWithContent.map(({ post, Content }) => (
-    <PostItem post={post} Content={Content} />
-  ))}
+  <PostList posts={posts} />
 
   <Pagination page={page} baseUrl="/" />
 </Layout>

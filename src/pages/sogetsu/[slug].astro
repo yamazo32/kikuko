@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import PostItem from '../../components/PostItem.astro';
+import PostList from '../../components/PostList.astro';
 import Pagination from '../../components/Pagination.astro';
 import GiscusComments from '../../components/GiscusComments.astro';
 import { withBase, getCategoryUrl } from '../../utils/url';
@@ -62,19 +62,13 @@ const pageSize = 10;
 const slug = Astro.params.slug;
 
 let Content: any;
-let postsWithContent: any[] = [];
+let currentPosts: any[] = [];
 let page: any = null;
 
 if (kind === 'article') {
   ({ Content } = await render(post));
 } else {
-  const currentPosts = posts.slice(0, pageSize);
-  postsWithContent = await Promise.all(
-    currentPosts.map(async (p: any) => {
-      const rendered = await render(p);
-      return { post: p, Content: rendered.Content };
-    }),
-  );
+  currentPosts = posts.slice(0, pageSize);
   page = {
     currentPage: 1,
     lastPage: Math.ceil(posts.length / pageSize),
@@ -135,9 +129,7 @@ if (kind === 'article') {
       Category Archives: <span>{categoryName}</span>
     </p>
 
-    {postsWithContent.map(({ post, Content }) => (
-      <PostItem post={post} Content={Content} />
-    ))}
+    <PostList posts={currentPosts} />
 
     <Pagination page={page} baseUrl={`/sogetsu/${slug}/`} />
   </Layout>

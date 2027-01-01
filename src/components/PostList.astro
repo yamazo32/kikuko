@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import PostItem from './PostItem.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+
+const postsWithContent = await Promise.all(
+  posts.map(async (post) => {
+    const { Content } = await render(post);
+    return { post, Content };
+  }),
+);
+---
+
+{postsWithContent.map(({ post, Content }) => (
+  <PostItem post={post} Content={Content} />
+))}

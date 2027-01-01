@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import PostItem from '../components/PostItem.astro';
+import PostList from '../components/PostList.astro';
 import Pagination from '../components/Pagination.astro';
 import { getTimestamp } from '../utils/date';
 
@@ -12,13 +12,6 @@ const posts = (await getCollection('blog'))
 
 const pageSize = 10;
 const currentPosts = posts.slice(0, pageSize);
-
-const postsWithContent = await Promise.all(
-  currentPosts.map(async (p) => {
-    const { Content } = await render(p);
-    return { post: p, Content };
-  }),
-);
 
 const page = {
   currentPage: 1,
@@ -31,9 +24,7 @@ const page = {
 ---
 
 <Layout title="喜久子教室 草月/京都きもの専門学院">
-  {postsWithContent.map(({ post, Content }) => (
-    <PostItem post={post} Content={Content} />
-  ))}
+  <PostList posts={currentPosts} />
 
   <Pagination page={page} baseUrl="/" />
 </Layout>

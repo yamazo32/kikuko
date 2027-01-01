@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../../../layouts/Layout.astro';
-import PostItem from '../../../../components/PostItem.astro';
+import PostList from '../../../../components/PostList.astro';
 import Pagination from '../../../../components/Pagination.astro';
 
 export async function getStaticPaths({ paginate }) {
@@ -43,13 +43,6 @@ export async function getStaticPaths({ paginate }) {
 const { page, categoryName } = Astro.props;
 const sub = Astro.params.sub;
 const posts = page.data;
-
-const postsWithContent = await Promise.all(
-  posts.map(async (p: any) => {
-    const { Content } = await render(p);
-    return { post: p, Content };
-  }),
-);
 ---
 
 <Layout title={`${categoryName} (Page ${page.currentPage}) | 喜久子教室 草月/京都きもの専門学院`}>
@@ -57,9 +50,7 @@ const postsWithContent = await Promise.all(
     Category Archives: <span>{categoryName}</span>
   </p>
 
-  {postsWithContent.map(({ post, Content }) => (
-    <PostItem post={post} Content={Content} />
-  ))}
+  <PostList posts={posts} />
 
   <Pagination page={page} baseUrl={`/sogetsu/${sub}/`} />
 </Layout>
