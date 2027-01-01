@@ -4,12 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 import PostList from '../../components/PostList.astro';
 import Pagination from '../../components/Pagination.astro';
 import { getTimestamp } from '../../utils/date';
+import { getPublishedPosts } from '../../utils/posts';
 
 export async function getStaticPaths({ paginate }) {
-  const posts = (await getCollection('blog'))
-    // status: "publish" の公開記事のみに絞り込んでから、安全な方法で日付順にソート
-    .filter((post) => post.data.status === 'publish')
-    .sort((a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date));
+  const posts = await getPublishedPosts();
 
   return paginate(posts, { pageSize: 10 });
 }

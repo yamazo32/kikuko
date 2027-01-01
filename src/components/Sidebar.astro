@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import { withBase } from '../utils/url';
+import { getPublishedPosts } from '../utils/posts';
 
-const posts = await getCollection('blog');
+const posts = await getPublishedPosts();
 
 // 1. タグの収集とカウント
 const tagCountMap = new Map<string, { name: string; count: number }>();

@@ -6,9 +6,10 @@ import Pagination from '../../components/Pagination.astro';
 import GiscusComments from '../../components/GiscusComments.astro';
 import { withBase, getCategoryUrl } from '../../utils/url';
 import { formatDate, getTimestamp } from '../../utils/date';
+import { getPublishedPosts } from '../../utils/posts';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('blog')).filter((p) => p.data.status === 'publish');
+  const posts = await getPublishedPosts({ sort: false });
 
   // 記事ページのパス
   const articlePaths = posts.map((post) => ({

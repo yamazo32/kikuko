@@ -4,10 +4,12 @@ import Layout from '../../layouts/Layout.astro';
 import PostList from '../../components/PostList.astro';
 import Pagination from '../../components/Pagination.astro';
 import { getTimestamp } from '../../utils/date';
+import { getPublishedPosts } from '../../utils/posts';
 
 export async function getStaticPaths() {
   // status: "publish" の公開記事のみに絞り込む
-  const posts = (await getCollection('blog')).filter((p) => p.data.status === 'publish');
+  const posts = await getPublishedPosts({ sort: false });
+
   const tagMap = new Map<string, { name: string; posts: any[] }>();
 
   posts.forEach((p) => {

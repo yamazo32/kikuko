@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { getTimestamp } from '../utils/date';
+import { getPublishedPosts } from '../utils/posts';
 
 const DEFAULT_OGP_PATH = '/images/ogp-default.png';
 
@@ -30,10 +31,7 @@ function stripMarkdown(text: string): string {
 const MAX_ITEMS = 50;
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('blog'))
-    .filter((post) => post.data.status === 'publish')
-    .sort((a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date))
-    .slice(0, MAX_ITEMS);
+  const posts = (await getPublishedPosts()).slice(0, MAX_ITEMS);
 
   const siteUrl = context.site ?? new URL('https://kikuko.info');
   const origin = siteUrl.toString().replace(/\/+$/, '');
